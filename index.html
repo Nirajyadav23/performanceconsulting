@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Performance Consulting</title>
+<meta name="claude:search" content="A self-paced e-learning module on performance consulting with short lessons, sorting activities, an ROI calculator and quizzes. Based on the book Performance Consulting by Robinson, Phillips and colleagues.">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f4f4;--card:#fff;--ink:#111;--mute:#5c5c5c;--line:#d9d9d9;--acc:#ff6f61;--on:#111;--gap:#b83a2a;--ok:#1d7a3e;--no:#b3261e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111;--card:#1e1e1e;--ink:#f4f4f4;--mute:#b5b5b5;--line:#444;--acc:#ff6f61;--on:#111;--gap:#ff9a90;--ok:#6fd690;--no:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--card:#1e1e1e;--ink:#f4f4f4;--mute:#b5b5b5;--line:#444;--acc:#ff6f61;--on:#111;--gap:#ff9a90;--ok:#6fd690;--no:#ff8a80}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Familjen Grotesk",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}h1{font-size:2rem;line-height:1.15;margin:.3em 0}h2{font-size:1.15rem;margin-top:1.8em}
+nav{display:flex;gap:4px}nav button{flex:1;height:10px;padding:0;border:0;border-radius:2px;background:var(--line)}nav button.done{background:var(--acc)}nav button.cur{background:var(--gap)}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+button{cursor:pointer}.pri{background:var(--acc);color:var(--on);border:0;font-weight:700}
+.q{background:var(--card);border-radius:8px;padding:14px;margin:12px 0}.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0}.right{border:2px solid var(--ok)!important}.wrong{border:2px solid var(--no)!important}
+.fb{font-size:.95rem;color:var(--mute)}.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:8px 0}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+textarea,input{width:100%;box-sizing:border-box}footer{display:flex;justify-content:space-between;margin:28px 0}.small{color:var(--mute);font-size:.9rem}
+.cast{display:flex;gap:10px;align-items:flex-end;background:var(--card);border-radius:8px;padding:10px}
+.who{flex:none;width:64px;text-align:center;font-size:.85rem}.who svg{width:64px;animation:bob 3s ease-in-out infinite}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}.talk .mouth{animation:talk .28s infinite alternate;transform-origin:center;transform-box:fill-box}
+.talk svg{animation-duration:.9s}.who:not(.talk){opacity:.75}
+.say{flex:1;align-self:center;min-width:0}.say p{margin:0 0 6px}
+@keyframes bob{50%{transform:translateY(-4px)}}@keyframes blink{96%{transform:scaleY(.1)}}@keyframes talk{to{transform:scaleY(3)}}
+@media(prefers-reduced-motion:reduce){.cast *{animation:none!important}}
+nav{align-items:center;gap:0}nav button{flex:none;width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+nav button.done{background:var(--acc);color:var(--on)}nav button.cur{background:var(--ink);color:var(--card)}nav i{flex:1;border-top:3px dashed var(--line)}
+.ig{display:grid;gap:6px;margin:16px 0;padding:0;list-style:none;counter-reset:s}.ig li{counter-increment:s;background:var(--card);border-left:6px solid var(--acc);border-radius:6px;padding:8px 12px;animation:in .5s both}
+.ig li:before{content:counter(s) ". ";font-weight:700;color:var(--gap)}.ig.pyr li{margin:auto;text-align:center;box-sizing:border-box}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}}@media(prefers-reduced-motion:reduce){.ig li{animation:none}}
+</style></head><body><main><nav id="nav" aria-label="Lessons"></nav><div id="view"></div>
+<footer><button id="back">Back</button><button id="next" class="pri">Next lesson</button></footer></main>
+<script>
+const acc=(a)=>a.map(([t,d])=>`<details><summary>${t}</summary><p>${d}</p></details>`).join('');
+const think=t=>`<h2>Apply it to your work</h2><p>${t}</p><textarea rows="3" data-k="${t.slice(0,20)}" aria-label="${t}"></textarea>`;
+// lesson: [title, minutes, html, quiz[[question,[options],correctIndex,why]], sort[categories,[[item,index]]]]
+const L=[
+['Stop jumping to solutions',3,`<p>A manager says, “My team needs training.” Saying yes is quick, but it assumes the cause before anyone has looked. Performance consulting starts with the results the client needs.</p>
+<p>People-function work comes in three types: <b>transactional</b>, <b>tactical</b> and <b>strategic</b>. Performance consulting addresses strategic needs: those tied to business goals and owned by a client.</p>
+<h2>The four phases</h2>`+acc([['1. Identify strategic opportunities','Build partnerships, then find opportunities reactively or proactively.'],['2. Assess needs','Define what should happen, measure what is happening, and find the causes.'],['3. Implement and measure','Align solutions to needs, track results and calculate return.'],['4. Report and sustain','Share findings with the client and plan how to keep the gains.']]),
+[['Which request is strategic work?',['Updating a leave record','Running a scheduled induction','Helping a sales head lift declining market share'],2,'It links to a business goal that a client is accountable for.']]],
+['The need hierarchy and Gaps Map',6,`<p>Four needs stack on each other. Business needs sit at the top and all others follow from them.</p>`+acc([['Business need','Goals such as revenue, cost, retention or customer satisfaction.'],['Performance need','What people in a role must accomplish and do to reach the goal.'],['Organisational capability need','Processes, tools, incentives and clarity that the organisation provides.'],['Individual capability need','The knowledge, skills and attributes each person brings.']])+`
+<h2>SHOULD, IS and CAUSE</h2><p><b>SHOULD</b> is the desired state. <b>IS</b> is today’s state. The difference is the <b style="color:var(--gap)">gap</b>, and <b>CAUSE</b> explains it. The Gaps Map records all three for business and performance needs.</p><h2>Sort the statements</h2>`,
+[['A client wants a course. Which need do you confirm first?',['Individual capability','Business','Organisational capability'],1,'Without the business need you cannot tell whether a course matters.']],
+[['SHOULD','IS','CAUSE'],[['Reps ought to open five new accounts a month',0],['Reps currently open two',1],['Incentives reward only repeat orders',2],['Churn stands at 18% today',1]]]],
+['Partnership and reframing',6,`<p>Strategic work needs a client who lets you in. Strong partnerships rest on three things.</p>`+acc([['Access','Find true clients: people accountable for business results, whether ongoing or for one project.'],['Credibility','Know the business and industry, and the range of possible solutions.'],['Trust','Show integrity and deliver reliably in support of the business.']])+`
+<h2>Reframing a request</h2><p>When a client arrives with a solution, do not solve yet. Ask open questions, neutral about cause and solution, each aimed at one box of the Gaps Map. If a client insists on a weak solution, push back. If they still insist, use <b>“Yes, and”</b>: agree, then add what else is needed for results.</p>
+<h2>Proactive discussions</h2><p>You can also open the conversation: with a new client, or when they face an urgent problem. Prepare first, and separate the business goal (what) from the strategy (how).</p>`+think('Recall a recent training request. Write two questions you would ask to reframe it.'),
+[['“We need a time-management workshop.” Best reply?',['“How many people will attend?”','“Training will not fix this.”','“What should your team be achieving that it is not achieving now?”'],2,'It is open, neutral and aimed at the SHOULD.'],['Which is a business goal, not a strategy?',['Launch a CRM system','Raise customer retention to 90%','Hire a coaching vendor'],1,'The goal is what to achieve. The others are ways of getting there.']]],
+['Assess and find causes',6,`<p><b>Define the SHOULD</b> using performance, competency or process models. Star performers are a key source. Choose the model by how the client will use it.</p><p><b>Assess the IS</b> with more than one source and more than one method. Questionnaires suit large, spread-out groups.</p>
+<p><b>Find causes, not symptoms.</b> A symptom is too vague to act on. A cause points to a solution. Causes sit outside the organisation, inside the organisation, or inside individuals, and are usually mixed. Pick solutions that are appropriate, economical, feasible and acceptable to the organisation and employees.</p><h2>Where does each cause sit?</h2>`,
+[['Which is a cause rather than a symptom?',['Morale is low','Staff cannot see stock levels while taking orders','Sales are poor'],1,'It is specific enough to fix.']],
+[['External','Organisation','Individual'],[['A new government regulation',0],['No feedback on performance',1],['Missing product knowledge',2],['A competitor cuts prices',0],['Slow approval process',1]]]],
+['Measure, report and sustain',7,`<p>Agree measures <b>before</b> implementing, so each solution links visibly to performance and business results. You and the client share accountability. There are five levels:</p>`+acc([['1. Reaction','Did participants find it relevant and useful?'],['2. Learning and capability','Do people and the organisation now have what is needed?'],['3. Application','Is the behaviour happening on the job?'],['4. Business impact','Did the business measure move?'],['5. ROI','Did the money gained justify the money spent?']])+`
+<p>Before claiming impact, <b>isolate</b> the solution’s effect from other factors, for example with a control group, trend line or informed estimates.</p><h2>Try the ROI calculation</h2><p class="small">BCR = benefits ÷ costs. ROI % = (benefits − costs) ÷ costs × 100.</p><label>Benefits from the solution (₹)<input id="b" type="number" value="1500000"></label><label>Total costs (₹)<input id="c" type="number" value="1000000"></label><p id="roi" aria-live="polite"></p>
+<h2>Report and sustain</h2><p>Draw conclusions with the client, not for them. Celebrate progress, and step back in when results are at risk.</p>`,
+[['Benefits are ₹12 lakh and costs ₹8 lakh. What is the ROI?',['150%','50%','67%'],1,'(12 − 8) ÷ 8 = 50%. The BCR is 1.5.'],['Sales rose after training and a price cut. What first?',['Report the whole rise as training impact','Isolate the effect of training','Skip measurement'],1,'Otherwise the claim is not credible.']]],
+['Final assessment',2,`<p>Five questions. Aim for 4 out of 5.</p>`,
+[['The top of the need hierarchy is',['Business needs','Performance needs','Individual capability'],0,'All other needs follow from it.'],['Gap means',['The cause of a problem','The difference between SHOULD and IS','A missing course'],1,'CAUSE explains the gap.'],['The three bases of partnership are',['Access, credibility, trust','Budget, time, scope','Reaction, learning, impact'],0,'These open the door to strategic work.'],['Reframing focuses first on',['The requested solution','The vendor','The results the client seeks'],2,'Solutions come after causes.'],['ROI is measurement level',['3','5','4'],1,'Level 4 is business impact.']]]];
+const PASS=4, LOG_URL='https://script.google.com/macros/s/AKfycbxICL8p-YmsTh4bTIyu_HRYrvKMrielnOjLcokFZHff0qn-gXAyPkV0U8dr1RFPqKfb/exec'; // paste your Google Apps Script web app URL between the quotes
+const IG=[['Find the opportunity','Assess needs','Implement and measure','Report and sustain'],['Business need','Performance need','Organisational capability','Individual capability'],['Access: reach true clients','Credibility: know their business','Trust: deliver reliably'],['SHOULD: desired state','IS: current state','CAUSE: why the gap exists','Solution matched to cause'],['Reaction','Learning and capability','Application','Business impact','ROI']];
+let st={name:'',email:'',ans:{},log:[],secs:0,vis:[]};try{Object.assign(st,JSON.parse(localStorage.getItem('pc')))}catch(e){}
+const ans=st.ans,vis=new Set(st.vis),notes={};let n=0,on=false,last=Date.now();
+const save=()=>{st.vis=[...vis];try{localStorage.setItem('pc',JSON.stringify(st))}catch(e){}};
+['click','keydown','scroll'].forEach(e=>addEventListener(e,()=>last=Date.now()));
+setInterval(()=>{if(on&&!document.hidden&&(Date.now()-last<12e4||window.speechSynthesis&&speechSynthesis.speaking)){st.secs++;save()}},1000);
+const done=j=>L[j][3].every((_,k)=>ans[j+'-'+k]),pct=()=>Math.round(L.filter((_,j)=>done(j)).length/L.length*100);
+const fin=()=>L[5][3].filter((_,k)=>ans['5-'+k]&&ans['5-'+k].ok).length;
+function log(event,detail=''){const r=[new Date().toISOString(),st.name,st.email,'Performance Consulting v1',event,detail,pct()+'%',done(5)?fin()+'/5':'',done(5)?(fin()>=PASS?'Pass':'Fail'):'',(st.secs/60).toFixed(1)];st.log.push(r);save();if(LOG_URL)fetch(LOG_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(r)}).catch(()=>{})}
+function csv(){const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const h=['Time','Name','Email','Course','Event','Detail','Progress','Score','Result','Minutes'];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[h,...st.log].map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='learner-progress.csv';a.click()}
+function screen(h){hush();on=false;$('nav').innerHTML='';$('view').innerHTML=h;$('back').hidden=$('next').hidden=true;scrollTo(0,0)}
+function home(){screen(`<p class="small">A 30-minute learning journey</p><h1>Performance Consulting</h1><ol class="ig">${L.map(l=>`<li>${l[0]} (${l[1]} min)</li>`).join('')}</ol><p>You will learn to diagnose a request, find causes and measure results.</p><p class="small">Your name, email and progress are recorded for course reporting.</p><label>Name<input id="nm"></label><label>Email<input id="em" type="email"></label><p><button class="pri" id="go">Start learning</button></p><p id="err" role="alert"></p>`);
+$('nm').value=st.name;$('em').value=st.email;$('go').onclick=()=>{const a=$('nm').value.trim(),b=$('em').value.trim().toLowerCase();if(!a||!/^\S+@\S+\.\S+$/.test(b)){$('err').textContent='Enter your name and a valid email.';return}
+if(st.email&&st.email!==b){Object.keys(ans).forEach(k=>delete ans[k]);vis.clear();st.log=[];st.secs=0}st.name=a;st.email=b;log('Started');show(0)}}
+function end(){const todo=L.filter((_,j)=>!done(j)).map(l=>l[0]),ok=!todo.length&&fin()>=PASS;log('End course',ok?'Completed':'Not completed');
+screen(`<h1>${ok?'Course complete':'Not complete yet'}</h1><p id="sum"></p><ul>${ok?'<li>Connect requests to business needs</li><li>Reframe requests and find causes</li><li>Measure results and ROI</li>':todo.map(t=>`<li>Finish: ${t}</li>`).join('')||`<li>Score at least ${PASS} of 5 in the final assessment</li>`}</ul><button class="pri" id="dl">Download progress log (CSV)</button> <button id="rv">Back to course</button>`);
+$('sum').textContent=`${st.name}: ${pct()}% progress, final score ${done(5)?fin()+'/5':'not taken'}, ${(st.secs/60).toFixed(0)} active minutes.`;$('dl').onclick=csv;$('rv').onclick=()=>show(0)}
+const $=id=>document.getElementById(id);
+const T=[
+['My team needs training. Can you book it this week?','Happy to help. First, what result are you trying to change?'],
+['So where do we start?','With the business need. Then we compare what should happen with what is happening.'],
+['I still think a workshop is the answer.','Yes, and let us also check what else your team needs to succeed.'],
+['My people just seem unmotivated.','That is a symptom. Let us find a cause we can act on.'],
+['How will we know it worked?','We agree the measures now, then isolate our effect from other factors.'],
+['Are you ready for the last check?','Five questions. Score four to pass.']];
+const face=(c,h)=>`<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M8 70q2-24 22-24t22 24z" fill="${c}"/><circle cx="30" cy="27" r="20" fill="#d9a074"/><path d="${h}" fill="#2b1d16"/><g class="eye" fill="#222"><circle cx="23" cy="27" r="2.5"/><circle cx="37" cy="27" r="2.5"/></g><ellipse class="mouth" cx="30" cy="37" rx="5" ry="1.5" fill="#6b2b25"/></svg>`;
+const who=[['Ravi, manager',face('#ff6f61','M10 26q0-21 20-21t20 21q-8-12-20-11t-20 11z'),.8],['Asha, consultant',face('#444','M9 40q-6-36 21-36t21 36l-6-3q3-20-6-20-12 8-24 4l-1 16z'),1.2]];
+let run=0;
+const hush=()=>{run++;window.speechSynthesis&&speechSynthesis.cancel();document.querySelectorAll('.who').forEach(e=>e.classList.remove('talk'))};
+function cast(i){const d=document.createElement('div');d.className='cast';
+const fig=k=>`<div class="who">${who[k][1]}${who[k][0]}</div>`;
+d.innerHTML=fig(0)+`<div class="say">${T[i].map((l,k)=>`<p><b>${who[k][0].split(',')[0]}:</b> ${l}</p>`).join('')}<button>Play voice-over</button></div>`+fig(1);
+const b=d.querySelector('button'),f=d.querySelectorAll('.who');
+if(!window.speechSynthesis){b.disabled=true;b.textContent='Voice not supported'}
+b.onclick=()=>{hush();const id=run;T[i].forEach((l,k)=>{const u=new SpeechSynthesisUtterance(l);u.lang='en-IN';const vs=speechSynthesis.getVoices().filter(x=>x.lang.startsWith('en')),g=vs.filter(x=>/natural|neural|google/i.test(x.name)),pool=g.length?g:vs;if(pool.length)u.voice=pool[k%pool.length];u.pitch=who[k][2];u.rate=.92;u.onstart=()=>{if(id===run)f[k].classList.add('talk')};u.onend=u.onerror=()=>f[k].classList.remove('talk');speechSynthesis.speak(u)})};
+return d}
+function show(i){hush();on=true;n=i;$("back").hidden=$("next").hidden=false;vis.add(i);const [t,m,h,qs,s]=L[i],v=$('view');
+v.innerHTML=`<p class="small">Lesson ${i+1} of ${L.length}, about ${m} minutes</p><h1>${t}</h1>${h}`;
+v.querySelector('h1').after(cast(i));
+if(IG[i]){v.querySelector('.cast').insertAdjacentHTML('afterend',`<ol class="ig ${i===1?'pyr':''}">${IG[i].map((t,k)=>`<li style="animation-delay:${k*.3}s;${i===1?'width:'+(55+k*15)+'%':''}">${t}</li>`).join('')}</ol>`)}
+if(s){s[1].forEach(([x,c])=>{const d=document.createElement('label');d.className='row';d.innerHTML=`<span>${x}</span><select><option value="">Choose</option>${s[0].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select><span class="fb" aria-live="polite"></span>`;const e=d.querySelector('select');e.onchange=()=>{d.lastChild.textContent=e.value===''?'':+e.value===c?'Correct':'Try again';d.lastChild.style.color=+e.value===c?'var(--ok)':'var(--no)'};v.append(d)})}
+v.insertAdjacentHTML('beforeend','<h2>Check your learning</h2>');
+qs.forEach(([q,o,c,w],k)=>{const d=document.createElement('div'),key=i+'-'+k;d.className='q';d.innerHTML=`<p>${q}</p>${o.map(x=>`<button>${x}</button>`).join('')}<div class="fb" aria-live="polite"></div>`;
+const bs=d.querySelectorAll('button'),mark=p=>{bs.forEach((b,j)=>{b.disabled=true;if(j===c)b.className='right';else if(j===p)b.className='wrong'});d.lastChild.textContent=(p===c?'Correct. ':'Not quite. ')+w};
+bs.forEach((b,j)=>b.onclick=()=>{ans[key]={p:j,ok:j===c};mark(j);const was=done(i);log('Answer',L[i][0]+' Q'+(k+1)+': '+(j===c?'correct':'incorrect'));if(!was&&done(i))log('Lesson completed',L[i][0]);score();path()});v.append(d);if(ans[key])mark(ans[key].p)});
+if(i===L.length-1)v.insertAdjacentHTML('beforeend','<div id="res" aria-live="polite"></div>');
+v.querySelectorAll('textarea').forEach(a=>{a.value=notes[a.dataset.k]||'';a.oninput=()=>notes[a.dataset.k]=a.value});
+if($('b')){const f=()=>{const b=+$('b').value,c=+$('c').value;$('roi').textContent=c>0?`BCR ${(b/c).toFixed(2)}, ROI ${((b-c)/c*100).toFixed(0)}%`:'Enter a cost above zero.'};$('b').oninput=$('c').oninput=f;f()}
+$('back').disabled=false;$('next').textContent=i===L.length-1?'End course':'Next lesson';path();save();score();scrollTo(0,0)}
+function path(){$('nav').innerHTML='';L.forEach((l,j)=>{if(j)$('nav').append(document.createElement('i'));const b=document.createElement('button');b.textContent=j+1;b.className=j===n?'cur':done(j)?'done':'';b.title=b.ariaLabel=l[0]+(done(j)?', complete':'');b.onclick=()=>show(j);$('nav').append(b)})}
+function score(){const r=$('res');if(!r)return;const last=L.length-1,a=L[last][3].map((_,k)=>ans[last+'-'+k]);if(a.some(x=>!x)){r.innerHTML='';return}
+const s=a.filter(x=>x.ok).length;r.innerHTML=`<h2>You scored ${s} of 5</h2><p>${s>=PASS?'You have passed. Use a Gaps Map on your next request.':'Review lessons 2 to 5, then retake.'}</p><button id="re">Retake assessment</button>`;$('re').onclick=()=>{a.forEach((_,k)=>delete ans[last+'-'+k]);show(last)}}
+$('back').onclick=()=>n?show(n-1):home();$('next').onclick=()=>n===L.length-1?end():show(n+1);home();
+</script></body></html>
